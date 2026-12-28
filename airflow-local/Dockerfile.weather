@@ -1,0 +1,9 @@
+
+FROM apache/airflow:3.4.1
+
+USER airflow
+
+RUN pip install --no-cache-dir \
+    "apache-airflow==3.4.1" \
+    "pg8000>=1.30,<2" \
+    tzdata

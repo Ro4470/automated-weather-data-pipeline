@@ -1,0 +1,26 @@
+
+services:
+  airflow-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.weather
+    image: airflow-weather:local
+
+    volumes:
+      - ../src:/opt/airflow/weather_src:ro
+
+    env_file:
+      - ../.env
+
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+
+    networks:
+      - default
+      - weather_net
+
+networks:
+  weather_net:
+    external: true
+    name: project02_default

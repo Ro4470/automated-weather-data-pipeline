@@ -1,0 +1,24 @@
+# Private credentials
+.env
+**/.env
+.env.*
+!.env.example
+
+# Python environments and caches
+.venv/
+**/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Generated logs
+logs/
+**/logs/
+*.log
+
+# Airflow runtime configuration
+airflow-local/config/
+
+# Editor and local databases
+.vscode/
+*.db
