@@ -108,6 +108,99 @@ through a shared Docker network.
 
 See airflow-local for configuration files.
 
+
+### Running Apache Airflow locally
+
+The weather application and Apache Airflow use separate
+Docker Compose configurations.
+
+#### 1. Start the weather database
+
+From the project root:
+
+```powershell
+docker compose up -d db
+```
+
+This creates the `project02_default` Docker network used
+by the Airflow worker.
+
+#### 2. Configure the Airflow environment
+
+Enter the Airflow directory:
+
+```powershell
+cd .\airflow-local
+```
+
+Create an `.env` file containing:
+
+```dotenv
+AIRFLOW_UID=50000
+FERNET_KEY=GENERATE_A_PRIVATE_FERNET_KEY
+```
+
+Generate a key locally using Python:
+
+```powershell
+python -c "import secrets,base64; print(base64.urlsafe_b64encode(secrets.token_bytes(32)).decode())"
+```
+
+Replace the placeholder with the generated key.
+Do not commit the `.env` file.
+
+The weather database password is read separately from
+the root project `.env` file.
+
+#### 3. Initialize Airflow
+
+```powershell
+docker compose up airflow-init
+```
+
+Wait for initialization to finish successfully.
+
+#### 4. Start Airflow
+
+```powershell
+docker compose up -d --build
+```
+
+The worker uses a customized Airflow image with
+`pg8000` installed.
+
+Open the dashboard:
+
+http://localhost:8080
+
+#### 5. Run the weather pipeline
+
+Find `weather_pipeline` in the DAG list.
+
+Trigger a manual run and confirm that all three tasks
+finish successfully.
+
+#### 6. Stop the environment
+
+From `airflow-local`:
+
+```powershell
+docker compose stop
+```
+
+Then return to the project root:
+
+```powershell
+cd ..
+docker compose stop
+```
+
+These commands preserve the existing database volumes.
+
+Do not use `docker compose down -v` unless you deliberately
+intend to delete persistent data.
+
+
 ## Example Analytics Queries
 
 Total forecast records:
